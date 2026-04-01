@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Icon generation script (dev utility, not needed in extension)
+generate-icons.js
+
+# Editor
+.vscode/
+.idea/
+.claude
+*.swp
+*.swo
+
+# Zip artifacts
+*.zip
+*.crx

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>London Tax Calculator</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">£</div>
+      <h1>London Tax Calculator</h1>
+      <p class="subtitle">UK 2025/26 Tax Year</p>
+    </div>
+
+    <div class="input-section">
+      <label for="salary" class="input-label">Gross Annual Salary</label>
+      <div class="input-wrapper">
+        <span class="input-prefix">£</span>
+        <input
+          type="number"
+          id="salary"
+          placeholder="e.g. 55000"
+          min="0"
+          step="1000"
+        />
+      </div>
+      <button id="calculateBtn" class="btn-calculate">
+        <span class="btn-text">Calculate</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div class="results-header">
+        <span class="results-title">Your Take-Home Pay</span>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="breakdown-card gross">
+          <div class="card-label">Gross Salary</div>
+          <div class="card-amount" id="grossYear">-</div>
+          <div class="card-monthly" id="grossMonth">per month</div>
+        </div>
+        <div class="breakdown-card net">
+          <div class="card-label">Take-Home Pay</div>
+          <div class="card-amount" id="netYear">-</div>
+          <div class="card-monthly" id="netMonth">per month</div>
+        </div>
+      </div>
+
+      <div class="deductions">
+        <div class="deduction-title">Deductions Breakdown</div>
+        <div class="deduction-row">
+          <div class="deduction-info">
+            <span class="deduction-name">Income Tax</span>
+            <span class="deduction-rate" id="effectiveTaxRate"></span>
+          </div>
+          <div class="deduction-amounts">
+            <span class="deduction-year" id="incomeTaxYear">-</span>
+            <span class="deduction-month" id="incomeTaxMonth">-/mo</span>
+          </div>
+        </div>
+        <div class="deduction-row">
+          <div class="deduction-info">
+            <span class="deduction-name">National Insurance</span>
+          </div>
+          <div class="deduction-amounts">
+            <span class="deduction-year" id="niYear">-</span>
+            <span class="deduction-month" id="niMonth">-/mo</span>
+          </div>
+        </div>
+        <div class="deduction-row total-row">
+          <div class="deduction-info">
+            <span class="deduction-name">Total Deductions</span>
+          </div>
+          <div class="deduction-amounts">
+            <span class="deduction-year" id="totalDeductYear">-</span>
+            <span class="deduction-month" id="totalDeductMonth">-/mo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tax-bands">
+        <div class="tax-bands-title">Tax Band Breakdown</div>
+        <div id="taxBandsContainer"></div>
+      </div>
+
+      <div class="personal-allowance-note" id="paNote"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

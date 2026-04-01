@@ -1,0 +1,439 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  min-height: 200px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0f0f1a;
+  color: #e8e8f0;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 24px 20px;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header-icon {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 auto 12px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a78bfa, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.3px;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: #6b6b8a;
+  margin-top: 3px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── Input ── */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9d9dbf;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #1a1a2e;
+  border: 1.5px solid #2d2d4e;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.input-prefix {
+  padding: 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #7c3aed;
+  border-right: 1.5px solid #2d2d4e;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  background: #16162a;
+}
+
+#salary {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 14px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #e8e8f0;
+  height: 48px;
+}
+
+#salary::placeholder {
+  color: #3d3d5c;
+}
+
+#salary::-webkit-inner-spin-button,
+#salary::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.btn-calculate {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+  letter-spacing: 0.2px;
+}
+
+.btn-calculate:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+}
+
+.btn-calculate:active {
+  transform: translateY(0);
+}
+
+.btn-arrow {
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+
+.btn-calculate:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* ── Results ── */
+.results {
+  margin-top: 24px;
+  animation: slideIn 0.3s ease;
+}
+
+.results.hidden {
+  display: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-header {
+  margin-bottom: 14px;
+}
+
+.results-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b6b8a;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* ── Breakdown cards ── */
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.breakdown-card {
+  border-radius: 14px;
+  padding: 16px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.breakdown-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.breakdown-card.gross {
+  background: #1a1a2e;
+  border: 1.5px solid #2d2d4e;
+}
+
+.breakdown-card.net {
+  background: linear-gradient(135deg, #1f1040 0%, #1a1a2e 100%);
+  border: 1.5px solid #5b21b6;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.2);
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.gross .card-label {
+  color: #6b6b8a;
+}
+
+.net .card-label {
+  color: #a78bfa;
+}
+
+.card-amount {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.gross .card-amount {
+  color: #9ca3af;
+}
+
+.net .card-amount {
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-monthly {
+  font-size: 11px;
+  color: #4d4d6a;
+  font-weight: 500;
+}
+
+.net .card-monthly {
+  color: #7c6db5;
+}
+
+/* ── Deductions ── */
+.deductions {
+  background: #1a1a2e;
+  border: 1.5px solid #2d2d4e;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.deduction-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6b6b8a;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.deduction-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid #1f1f38;
+}
+
+.deduction-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.total-row {
+  margin-top: 4px;
+  padding-top: 10px !important;
+  border-top: 1px solid #2d2d4e !important;
+}
+
+.deduction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.deduction-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c4c4dc;
+}
+
+.total-row .deduction-name {
+  font-weight: 700;
+  color: #e8e8f0;
+}
+
+.deduction-rate {
+  font-size: 10px;
+  color: #f59e0b;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.deduction-amounts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.deduction-year {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ef4444;
+}
+
+.total-row .deduction-year {
+  font-weight: 700;
+}
+
+.deduction-month {
+  font-size: 10px;
+  color: #5a3d5c;
+  font-weight: 500;
+}
+
+/* ── Tax bands ── */
+.tax-bands {
+  background: #1a1a2e;
+  border: 1.5px solid #2d2d4e;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.tax-bands-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6b6b8a;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.band-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #1f1f38;
+}
+
+.band-item:last-child {
+  border-bottom: none;
+}
+
+.band-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.band-label {
+  flex: 1;
+  font-size: 11px;
+  color: #9d9dbf;
+}
+
+.band-taxable {
+  font-size: 11px;
+  color: #6b6b8a;
+  min-width: 70px;
+  text-align: right;
+}
+
+.band-tax {
+  font-size: 11px;
+  font-weight: 600;
+  color: #c4c4dc;
+  min-width: 60px;
+  text-align: right;
+}
+
+/* ── PA note ── */
+.personal-allowance-note {
+  font-size: 11px;
+  color: #6b6b8a;
+  text-align: center;
+  padding: 8px;
+  background: rgba(245, 158, 11, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.personal-allowance-note:empty {
+  display: none;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #2d2d4e, transparent);
+  margin: 12px 0;
+}
